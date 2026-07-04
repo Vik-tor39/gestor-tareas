@@ -1,0 +1,28 @@
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Variables de entorno (contienen secretos: VAULT_TOKEN, etc.)
+.env
+.env.*
+!.env.example
+
+# Persistencia local (lowdb) — nunca versionar datos de tareas
+backend/data/
+
+# Build output
+frontend/dist/
+backend/dist/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Notas de contexto privadas para Claude Code (no compartir con el equipo)
+CLAUDE.local.md
+
+# Editor / SO (por si el .gitignore global de alguien no las cubre)
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
