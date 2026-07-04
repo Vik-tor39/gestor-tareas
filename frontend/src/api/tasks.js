@@ -13,6 +13,12 @@ export async function fetchTasks(token) {
   return res.json();
 }
 
+export async function fetchAllTasks(token) {
+  const res = await fetch(`${API}/api/tasks/all`, { headers: headers(token) });
+  if (!res.ok) throw new Error('Error al cargar todas las tareas');
+  return res.json();
+}
+
 export async function createTask(token, title) {
   const res = await fetch(`${API}/api/tasks`, {
     method: 'POST',

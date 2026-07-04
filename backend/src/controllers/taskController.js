@@ -9,6 +9,15 @@ async function list(req, res, next) {
   }
 }
 
+async function listAll(req, res, next) {
+  try {
+    const tasks = await taskService.getAllTasks();
+    res.json({ tasks, total: tasks.length });
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function create(req, res, next) {
   try {
     const { title } = req.body;
@@ -41,4 +50,4 @@ async function remove(req, res, next) {
   }
 }
 
-module.exports = { list, create, complete, remove };
+module.exports = { list, listAll, create, complete, remove };

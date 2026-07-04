@@ -6,6 +6,10 @@ async function getTasks(userId) {
   return taskRepository.findAllByUser(userId);
 }
 
+async function getAllTasks() {
+  return taskRepository.findAll();
+}
+
 async function createTask(userId, title) {
   return taskRepository.create({
     id: uuidv4(),
@@ -95,4 +99,4 @@ async function deleteTask(taskId, userId) {
   taskRepository.remove(taskId);
 }
 
-module.exports = { getTasks, createTask, completeTask, deleteTask };
+module.exports = { getTasks, getAllTasks, createTask, completeTask, deleteTask };

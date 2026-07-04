@@ -84,15 +84,18 @@ Ninguno de estos archivos `.env` se versiona (ver `.gitignore`). Usar siempre `.
 
 ## API
 
-Todas las rutas (excepto `/api/health`) requieren JWT de Keycloak (role `user`), validado vía JWKS.
+Todas las rutas (excepto `/api/health`) requieren JWT de Keycloak, validado vía JWKS. La ruta `/api/tasks/all` además requiere el rol de realm `admin` (RBAC).
 
 | Método | Ruta | Descripción |
 |---|---|---|
 | GET | `/api/health` | Estado del servicio |
-| GET | `/api/tasks` | Lista tareas del usuario |
-| POST | `/api/tasks` | Crea una tarea |
-| PATCH | `/api/tasks/:id/complete` | Marca tarea completada → cifra y envía evento a Sistema B |
-| DELETE | `/api/tasks/:id` | Elimina una tarea |
+| GET | `/api/tasks` | Lista tareas del usuario [role: `user`] |
+| GET | `/api/tasks/all` | Lista tareas de todos los usuarios [role: `admin`] |
+| POST | `/api/tasks` | Crea una tarea [role: `user`] |
+| PATCH | `/api/tasks/:id/complete` | Marca tarea completada → cifra y envía evento a Sistema B [role: `user`] |
+| DELETE | `/api/tasks/:id` | Elimina una tarea [role: `user`] |
+
+`GET /api/tasks/all` es de solo lectura y demuestra RBAC en la app: protegido por `middleware/requireAdmin.js`, que valida el rol `admin` en `req.auth.realm_access.roles`. Sin ese rol responde `403`. En el frontend, el botón correspondiente solo aparece si el token decodificado (`keycloak.tokenParsed`) incluye el rol `admin`.
 
 ## Integración con Sistema B
 

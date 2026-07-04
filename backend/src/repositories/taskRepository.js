@@ -12,6 +12,11 @@ function findById(id) {
   return tasks.find((t) => t.id === id) || null;
 }
 
+function findAll() {
+  const { tasks } = db.read();
+  return tasks.slice().sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
+
 function create(task) {
   const data = db.read();
   data.tasks.push(task);
@@ -35,4 +40,4 @@ function remove(id) {
   db.write(data);
 }
 
-module.exports = { findAllByUser, findById, create, markComplete, remove };
+module.exports = { findAllByUser, findAll, findById, create, markComplete, remove };
