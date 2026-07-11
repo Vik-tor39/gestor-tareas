@@ -22,6 +22,16 @@ routes/ → controllers/ → services/ → repositories/
 - `controllers/` — HTTP puro.
 - `middleware/auth.js` — valida el JWT de Keycloak contra JWKS en cada request.
 
+## Interfaz (frontend)
+
+La UI usa **Tailwind CSS cargado vía CDN** (`cdn.tailwindcss.com`, configurado inline en `frontend/index.html`) más las fuentes de Google Fonts **Inter** (texto) y **Poppins** (encabezados), sobre una paleta `navy`/`accent` definida en ese mismo archivo.
+
+- Listas de tareas (`TaskList`, `AdminTaskList`) rediseñadas como tarjetas con badge de estado (`Pendiente` / `Completada`) y estado vacío ilustrado.
+- Encabezado (`App.jsx`) responsivo, con badge "Admin" visible solo en la vista de administrador.
+- `AdminTaskList` sigue mostrando `user_id` (sub de Keycloak) sin filtrar, como evidencia de RBAC (ver sección API).
+
+> Nota de alcance: usar el CDN de Tailwind en `index.html` es válido para esta entrega académica, pero implica una dependencia de red externa en tiempo de carga (no apta para producción real ni para entornos sin acceso a internet).
+
 ## Requisitos previos
 
 Infraestructura central (repo aparte, ya debe estar corriendo):
