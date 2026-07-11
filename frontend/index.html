@@ -4,8 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gestor de Tareas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                DEFAULT: '#15213D',
+                50: '#EEF1F7',
+                100: '#D5DCE9',
+                600: '#1E2E52',
+                700: '#15213D',
+                900: '#0D1526',
+              },
+              accent: {
+                DEFAULT: '#2563EB',
+                50: '#EFF4FF',
+                100: '#DBE6FE',
+                600: '#2563EB',
+                700: '#1D4ED8',
+              },
+            },
+            fontFamily: {
+              heading: ['Poppins', 'sans-serif'],
+              body: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+    </style>
   </head>
-  <body>
+  <body class="bg-slate-50 text-navy">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

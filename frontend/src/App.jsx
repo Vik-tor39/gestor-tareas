@@ -68,37 +68,77 @@ export default function App() {
     }
   }
 
-  if (error) return <p style={{ color: 'red', padding: '24px' }}>{error}</p>;
-  if (!initialized) return <p style={{ padding: '24px' }}>Cargando...</p>;
+  if (error) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-6">
+        <p className="rounded-lg border border-red-200 bg-red-50 px-5 py-4 font-body text-red-700">{error}</p>
+      </div>
+    );
+  }
+  if (!initialized) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+        <p className="font-body text-navy/70">Cargando...</p>
+      </div>
+    );
+  }
 
   return (
-    <div style={{ maxWidth: '600px', margin: '40px auto', padding: '0 16px', fontFamily: 'sans-serif' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-        <h1 style={{ margin: 0 }}>{showAdminView ? 'Todas las tareas (Admin)' : 'Mis Tareas'}</h1>
-        <div>
-          <span style={{ marginRight: '12px', fontSize: '14px' }}>{keycloak.tokenParsed?.preferred_username}</span>
-          <button onClick={() => keycloak.logout()}>Salir</button>
+    <div className="min-h-screen bg-slate-50">
+      <header className="bg-navy">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-5 sm:px-6">
+          <h1 className="font-heading text-xl font-semibold text-white sm:text-2xl">
+            {showAdminView ? 'Todas las tareas' : 'Mis Tareas'}
+            {showAdminView && (
+              <span className="ml-2 rounded-full bg-accent/20 px-2.5 py-0.5 font-body text-xs font-medium text-accent-100 align-middle">
+                Admin
+              </span>
+            )}
+          </h1>
+          <div className="flex items-center gap-3">
+            <span className="hidden font-body text-sm text-white/70 sm:inline">
+              {keycloak.tokenParsed?.preferred_username}
+            </span>
+            <button
+              onClick={() => keycloak.logout()}
+              className="rounded-md border border-white/20 px-3 py-1.5 font-body text-sm text-white/90 transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Salir
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {isAdmin && (
-        <div style={{ marginBottom: '16px' }}>
-          {showAdminView ? (
-            <button onClick={() => setShowAdminView(false)}>Volver a mis tareas</button>
-          ) : (
-            <button onClick={handleShowAdminView}>Ver todas las tareas (Admin)</button>
-          )}
-        </div>
-      )}
+      <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
+        {isAdmin && (
+          <div className="mb-6">
+            {showAdminView ? (
+              <button
+                onClick={() => setShowAdminView(false)}
+                className="rounded-md border border-navy/15 bg-white px-4 py-2 font-body text-sm font-medium text-navy shadow-sm transition hover:bg-navy-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                ← Volver a mis tareas
+              </button>
+            ) : (
+              <button
+                onClick={handleShowAdminView}
+                className="rounded-md bg-accent px-4 py-2 font-body text-sm font-medium text-white shadow-sm transition hover:bg-accent-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-700"
+              >
+                Ver todas las tareas (Admin)
+              </button>
+            )}
+          </div>
+        )}
 
-      {showAdminView ? (
-        <AdminTaskList tasks={allTasks} />
-      ) : (
-        <>
-          <TaskForm onAdd={handleAdd} />
-          <TaskList tasks={tasks} onComplete={handleComplete} onDelete={handleDelete} />
-        </>
-      )}
+        {showAdminView ? (
+          <AdminTaskList tasks={allTasks} />
+        ) : (
+          <>
+            <TaskForm onAdd={handleAdd} />
+            <TaskList tasks={tasks} onComplete={handleComplete} onDelete={handleDelete} />
+          </>
+        )}
+      </main>
     </div>
   );
 }
